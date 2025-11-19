@@ -1,9 +1,12 @@
 public class QuickSort {
 
-    public static void main(String[] args){
-        int[] numeros = { 10, 7, 8, 9, 1, 5 };
+    public static void quickSort(int[] arr, int inicio, int fin) {
+        if (inicio < fin) {
+            int indiceParticion = particion(arr, inicio, fin);
 
-        System.out.println("Programa Quick Sort iniciado");
+            quickSort(arr, inicio, indiceParticion - 1);
+            quickSort(arr, indiceParticion + 1, fin);
+        }
     }
 
     private static int particion(int[] arr, int inicio, int fin) {
@@ -26,4 +29,13 @@ public class QuickSort {
         return i + 1;
     }
 
+    public static void main(String[] args) {
+        int[] numeros = { 10, 7, 8, 9, 1, 5 };
+        quickSort(numeros, 0, numeros.length - 1);
+
+        System.out.println("Arreglo ordenado:");
+        for (int n : numeros) {
+            System.out.print(n + " ");
+        }
+    }
 }
